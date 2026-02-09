@@ -1,0 +1,44 @@
+# Healthcare Intelligence Daily Brief
+**{{ date }}**
+
+---
+
+## Market Pulse
+{{ market_summary }}
+
+---
+
+## Breaking News & Key Developments
+{{ news_summary }}
+
+---
+
+## Regulatory Watch
+{{ regulatory_summary }}
+
+---
+
+## Earnings & SEC Filings
+{{ filings_summary }}
+
+---
+
+## AI in Healthcare
+{{ research_summary }}
+
+---
+
+## Funding & M&A
+{{ funding_summary }}
+
+---
+
+## Collection Stats
+| Source | Records | Latest |
+|--------|---------|--------|
+{% for table, stats in collection_stats.items() -%}
+| {{ table }} | {{ stats.total }} | {{ stats.latest or 'N/A' }} |
+{% endfor %}
+
+---
+*Generated {{ generated_at }} | Model: {{ model_used }} | Est. cost: ${{ cost }}*

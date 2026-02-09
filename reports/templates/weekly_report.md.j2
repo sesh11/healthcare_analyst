@@ -1,0 +1,18 @@
+# Healthcare Intelligence Weekly Report
+**Week of {{ week_start }} — {{ week_end }}**
+
+---
+
+{{ weekly_synthesis }}
+
+---
+
+## Weekly Collection Summary
+| Source | New Records This Week |
+|--------|-----------------------|
+{% for table, count in weekly_counts.items() -%}
+| {{ table }} | {{ count }} |
+{% endfor %}
+
+---
+*Generated {{ generated_at }} | Model: {{ model_used }} | Est. cost: ${{ cost }}*
