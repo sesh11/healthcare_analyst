@@ -5,7 +5,7 @@ import sqlite3
 from datetime import datetime
 
 from collectors.base_collector import BaseCollector
-from config.settings import PUBMED_MAX_RESULTS
+from config.settings import NCBI_EMAIL, PUBMED_MAX_RESULTS
 from config.sources import PUBMED_SEARCH_QUERIES
 from storage.database import get_connection, init_db
 
@@ -25,7 +25,10 @@ class ResearchCollector(BaseCollector):
             logger.error("biopython not installed. Run: pip install biopython")
             return 0
 
-        Entrez.email = "healthcare.analyst@example.com"
+        if not NCBI_EMAIL:
+            logger.error("NCBI_EMAIL not set in .env — required by NCBI Entrez API")
+            return 0
+        Entrez.email = NCBI_EMAIL
 
         init_db()
         conn = get_connection()

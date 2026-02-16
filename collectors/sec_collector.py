@@ -23,6 +23,9 @@ class SECCollector(BaseCollector):
         try:
             from edgar import set_identity, Company
             from config.settings import SEC_USER_AGENT
+            if not SEC_USER_AGENT:
+                logger.error("SEC_USER_AGENT not set in .env — required by SEC EDGAR fair access policy")
+                return 0
             set_identity(SEC_USER_AGENT)
         except ImportError:
             logger.error("edgartools not installed. Run: pip install edgartools")

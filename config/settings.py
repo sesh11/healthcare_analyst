@@ -23,8 +23,11 @@ CLAUDE_MODEL_DAILY = os.getenv("CLAUDE_MODEL_DAILY", "claude-sonnet-4-5-20250929
 CLAUDE_MODEL_WEEKLY = os.getenv("CLAUDE_MODEL_WEEKLY", "claude-opus-4-6")
 CLAUDE_MAX_TOKENS = int(os.getenv("CLAUDE_MAX_TOKENS", "4096"))
 
-# SEC EDGAR
-SEC_USER_AGENT = os.getenv("SEC_USER_AGENT", "HealthcareAnalyst research@example.com")
+# SEC EDGAR — requires "Name email@domain.com" format for fair access policy
+SEC_USER_AGENT = os.getenv("SEC_USER_AGENT", "")
+
+# NCBI/PubMed — requires real email for Entrez API (they'll contact you if usage is excessive)
+NCBI_EMAIL = os.getenv("NCBI_EMAIL", "")
 
 # Rate limiting (seconds between requests)
 RATE_LIMIT_SEC = float(os.getenv("RATE_LIMIT_SEC", "1.0"))
